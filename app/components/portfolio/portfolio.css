@@ -1,0 +1,400 @@
+/* Bespoke styles of the 3D portfolio page. Layout uses Tailwind utilities;
+   this file only holds what utilities express poorly. */
+
+.pf-root {
+  --pf-fg: var(--color-ink);
+  --pf-fg-contrast: var(--color-cream);
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pf-root ::selection {
+  background: var(--color-navy);
+  color: #fff;
+}
+
+/* ── header ─────────────────────────────────────────────── */
+.pf-header {
+  color: var(--pf-fg);
+  transition: color 0.35s ease;
+}
+.pf-header[data-theme="dark"] {
+  --pf-fg: var(--color-holo-soft);
+  --pf-fg-contrast: var(--color-lab);
+}
+.pf-nav-link {
+  position: relative;
+  padding: 0.4rem 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.pf-nav-link:hover,
+.pf-nav-link:focus-visible {
+  background: var(--pf-fg);
+  color: var(--pf-fg-contrast);
+  outline: none;
+}
+.pf-cta {
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--pf-fg);
+  background: transparent;
+  padding-inline: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pf-fg);
+}
+.pf-cta:hover {
+  background: var(--pf-fg);
+  color: var(--pf-fg-contrast);
+}
+
+.pf-icon-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--pf-fg);
+  color: var(--pf-fg);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.pf-icon-button:hover,
+.pf-icon-button:focus-visible {
+  background: var(--pf-fg);
+  color: var(--pf-fg-contrast);
+  outline: none;
+}
+/* little equaliser that dances while the sound is on */
+.pf-sound-bars {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  padding: 2px 3px;
+  border-radius: 6px;
+  background: var(--color-coral);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.pf-sound-bars[data-on="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+.pf-sound-bars i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: #fff;
+  transform-origin: bottom;
+  animation: pf-eq 0.7s ease-in-out infinite alternate;
+}
+.pf-sound-bars i:nth-child(2) {
+  animation-delay: -0.25s;
+}
+.pf-sound-bars i:nth-child(3) {
+  animation-delay: -0.5s;
+}
+@keyframes pf-eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ── banner (tilted label with scrambled text) ──────────── */
+.pf-banner {
+  position: relative;
+  width: fit-content;
+  padding: 0.35rem 0.8rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+}
+.pf-banner-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-navy);
+  outline: 3px solid var(--color-cream);
+  transform-origin: left center;
+}
+.pf-banner-text {
+  position: relative;
+  display: grid;
+}
+.pf-banner-text > * {
+  grid-area: 1 / 1;
+}
+
+/* ── scroll hint ────────────────────────────────────────── */
+.pf-mouse {
+  width: 26px;
+  height: 42px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+.pf-mouse::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pf-wheel 1.6s ease-in-out infinite;
+}
+@keyframes pf-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* ── about HUD ──────────────────────────────────────────── */
+.pf-hud {
+  font-family: var(--font-hud);
+  color: var(--color-holo-soft);
+}
+.pf-hud-boxes {
+  position: absolute;
+  right: 6vw;
+  top: 50%;
+  width: min(390px, 36vw);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pf-hud-box {
+  position: relative;
+  padding: 16px 18px 18px;
+  border: 1px solid color-mix(in srgb, var(--color-holo) 38%, transparent);
+  background: color-mix(in srgb, var(--color-lab) 62%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+/* corner brackets */
+.pf-hud-box::before,
+.pf-hud-box::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-holo);
+}
+.pf-hud-box::before {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.pf-hud-box::after {
+  right: -2px;
+  bottom: -2px;
+  border-left: 0;
+  border-top: 0;
+}
+.pf-hud-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-holo);
+}
+.pf-hud-count {
+  position: absolute;
+  left: 6vw;
+  bottom: 36px;
+  width: min(340px, 34vw);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pf-hud-bar {
+  height: 2px;
+  margin-top: 8px;
+  background: color-mix(in srgb, var(--color-holo) 25%, transparent);
+}
+.pf-hud-bar > div {
+  height: 100%;
+  width: 100%;
+  background: var(--color-holo);
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: 0 0 10px var(--color-holo);
+}
+
+/* one box at a time on portrait / short screens */
+@media (orientation: portrait), (max-height: 619px) {
+  .pf-hud-boxes {
+    display: grid;
+  }
+  .pf-hud-box {
+    grid-area: 1 / 1;
+    align-self: end;
+  }
+}
+@media (orientation: portrait) {
+  .pf-hud-boxes {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 84px;
+    width: auto;
+    transform: none;
+  }
+  .pf-hud-count {
+    left: 20px;
+    right: 20px;
+    bottom: 26px;
+    width: auto;
+  }
+}
+
+/* ── projects ───────────────────────────────────────────── */
+.pf-card {
+  position: relative;
+  display: block;
+  border-radius: 28px;
+  outline: none;
+}
+.pf-card::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  border-radius: 36px;
+  background: var(--color-cream-deep);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.pf-card:hover::after,
+.pf-card:focus-visible::after {
+  opacity: 1;
+}
+.pf-card-cover {
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 16 / 10;
+}
+.pf-card-cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.pf-card:hover .pf-card-cover svg {
+  transform: scale(1.05);
+}
+.pf-card-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.2s ease;
+}
+.pf-card:hover .pf-card-arrow {
+  transform: rotate(45deg);
+  background: var(--color-navy);
+}
+.pf-tag {
+  font-family: var(--font-hud);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid var(--color-cream-line);
+  border-radius: 999px;
+  color: var(--color-ink-soft);
+}
+
+/* ── round icon buttons (social, back to top) ───────────── */
+.pf-round {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.2s ease;
+}
+.pf-round:hover,
+.pf-round:focus-visible {
+  background: var(--pf-round-hover-bg, var(--color-ink));
+  color: var(--pf-round-hover-fg, var(--color-cream));
+  border-color: var(--pf-round-hover-bg, var(--color-ink));
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* ── preloader ──────────────────────────────────────────── */
+.pf-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* ── cursor follower ────────────────────────────────────── */
+.pf-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 999px;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: none), (pointer: coarse) {
+  .pf-cursor {
+    display: none;
+  }
+}
